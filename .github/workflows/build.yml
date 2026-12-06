@@ -8,7 +8,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -q MyLyrics.zip
+        with:
+          fetch-depth: 0
+      - name: Unzip the newest project zip
+        run: |
+          Z=$(git log --name-only --format= --diff-filter=AM -- '*.zip' | grep . | head -n 1)
+          echo "Using $Z"
+          unzip -q "$Z"
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
